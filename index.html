@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ETML — Portail Campus (Démo Portes Ouvertes)</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-badge">ETML</span>
+        <span class="brand-name">Portail Étudiant &amp; Wi-Fi Campus</span>
+      </div>
+      <div id="protocol-pill" class="protocol-pill">
+        <!-- Populated by JS based on window.location.protocol -->
+      </div>
+    </header>
+
+    <main class="card-container">
+      <section class="login-card">
+        <div class="card-header">
+          <h1>Connexion au Portail</h1>
+          <p class="subtitle">Connectez-vous pour accéder aux ressources de l'école.</p>
+        </div>
+
+        <div class="demo-warning" role="note">
+          <strong>⚠️ Démo en direct :</strong> n'utilisez <strong>jamais</strong> votre vrai mot de passe ! Inventez un mot de passe fictif (ex. <code>soleil123</code>).
+        </div>
+
+        <form id="login-form" method="POST" action="/login" class="login-form">
+          <div class="form-group">
+            <label for="username">Nom d'utilisateur</label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              placeholder="ex: jean.dupont"
+              autocomplete="off"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="password">Mot de passe</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="••••••••••••"
+              autocomplete="off"
+              required
+            >
+          </div>
+
+          <button type="submit" class="btn-primary">Se connecter</button>
+        </form>
+
+        <div class="demo-switch">
+          <span class="switch-label">Mode de démonstration :</span>
+          <div class="switch-links">
+            <a id="link-http" href="#" class="switch-btn switch-http">HTTP (Port 8080)</a>
+            <a id="link-https" href="#" class="switch-btn switch-https">HTTPS (Port 8443)</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Environnement de laboratoire isolé — Journée Portes Ouvertes ETML (Démo Cybersécurité)</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const isHttps = window.location.protocol === "https:";
+      const pill = document.getElementById("protocol-pill");
+      const host = window.location.hostname || "localhost";
+
+      if (isHttps) {
+        pill.textContent = "🔒 HTTPS — Connexion chiffrée";
+        pill.className = "protocol-pill pill-secure";
+      } else {
+        pill.textContent = "⚠️ HTTP — Connexion non chiffrée";
+        pill.className = "protocol-pill pill-insecure";
+      }
+
+      document.getElementById("link-http").href = "http://" + host + ":8080/";
+      document.getElementById("link-https").href = "https://" + host + ":8443/";
+    })();
+  </script>
+</body>
+</html>

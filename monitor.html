@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ETML — Moniteur Réseau (Wireshark Web)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --panel-2: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --http-bg: rgba(239, 68, 68, 0.16);
+      --http-border: #ef4444;
+      --http-text: #fca5a5;
+      --https-bg: rgba(34, 197, 94, 0.14);
+      --https-border: #22c55e;
+      --https-text: #86efac;
+      --accent: #3b82f6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .topbar {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .title-group h1 {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      color: var(--https-text);
+      background: rgba(34, 197, 94, 0.12);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .subbar {
+      background: #0f172a;
+      border-bottom: 1px solid var(--border);
+      padding: 0.45rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+    }
+
+    .lan-urls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      color: var(--muted);
+    }
+
+    .lan-pill {
+      font-family: "Consolas", "Fira Code", monospace;
+      font-size: 0.82rem;
+      padding: 0.16rem 0.5rem;
+      border-radius: 5px;
+      background: var(--panel-2);
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+    }
+
+    .stats-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    .stat-http {
+      background: rgba(239, 68, 68, 0.16);
+      color: var(--http-text);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .stat-https {
+      background: rgba(34, 197, 94, 0.14);
+      color: var(--https-text);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.42rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover { background: #334155; }
+    .btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-clear { border-color: #ef4444; color: #fca5a5; }
+    .btn-clear:hover { background: rgba(239, 68, 68, 0.2); }
+
+    /* Top pane: Packet List */
+    .packet-list-wrap {
+      flex: 1;
+      overflow-y: auto;
+      border-bottom: 2px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--panel-2);
+      color: var(--muted);
+      text-align: left;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border);
+      z-index: 1;
+    }
+
+    tbody tr {
+      cursor: pointer;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+      transition: background 0.15s;
+    }
+
+    tbody tr.row-http { background: var(--http-bg); }
+    tbody tr.row-https { background: var(--https-bg); }
+    tbody tr.selected { outline: 2px solid var(--accent); outline-offset: -2px; }
+    tbody tr.row-flash { animation: flashRow 0.9s ease-out; }
+
+    @keyframes flashRow {
+      0% { filter: brightness(1.75); }
+      100% { filter: brightness(1); }
+    }
+
+    td { padding: 0.65rem 0.9rem; white-space: nowrap; }
+
+    .proto-tag {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .tag-http { background: #dc2626; color: #fff; }
+    .tag-https { background: #16a34a; color: #fff; }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Bottom panes: Details + Hex */
+    .bottom-panes {
+      height: 43vh;
+      min-height: 235px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--panel);
+    }
+
+    .pane {
+      padding: 1rem 1.25rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .pane-left { border-right: 1px solid var(--border); }
+
+    .pane-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .pane-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .pane-note {
+      font-size: 0.76rem;
+      color: #93c5fd;
+    }
+
+    .cred-box {
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .cred-danger {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: var(--http-border);
+    }
+
+    .cred-safe {
+      background: rgba(34, 197, 94, 0.12);
+      border-color: var(--https-border);
+    }
+
+    .cred-val {
+      font-family: "Consolas", "Fira Code", monospace;
+      font-weight: 700;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    pre {
+      font-family: "Consolas", "Fira Code", monospace;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: #cbd5e1;
+      background: #090d16;
+      padding: 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    @media (max-width: 900px) {
+      .bottom-panes { grid-template-columns: 1fr; height: auto; }
+      .pane-left { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-group">
+      <span class="badge">ETML</span>
+      <h1>Moniteur Réseau (Vue Attaquant / Wireshark)</h1>
+      <span id="live-status" class="live-dot"><span class="dot"></span> Temps réel (SSE)</span>
+    </div>
+
+    <div class="controls">
+      <button class="btn active" data-filter="all">Tous</button>
+      <button class="btn" data-filter="http">HTTP (8080)</button>
+      <button class="btn" data-filter="https">HTTPS (8443)</button>
+      <button class="btn btn-clear" id="btn-clear">Effacer</button>
+    </div>
+  </header>
+
+  <div class="subbar">
+    <div class="lan-urls">
+      <span>URLs portail (Windows 10) :</span>
+      <span id="url-http" class="lan-pill">http://...:8080</span>
+      <span id="url-https" class="lan-pill">https://...:8443</span>
+    </div>
+    <div class="stats-group">
+      <span class="stat-chip stat-http">⚠️ HTTP interceptés : <strong id="stat-http">0</strong></span>
+      <span class="stat-chip stat-https">🔒 HTTPS protégés : <strong id="stat-https">0</strong></span>
+    </div>
+  </div>
+
+  <section class="packet-list-wrap" id="packet-list-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>N°</th>
+          <th>Heure</th>
+          <th>Source (Victime)</th>
+          <th>Port</th>
+          <th>Protocole</th>
+          <th>Info</th>
+          <th>Résultat</th>
+        </tr>
+      </thead>
+      <tbody id="packet-tbody">
+        <tr>
+          <td colspan="7" class="empty-state">
+            En attente de connexion depuis Windows 10... Connectez-vous sur le portail (HTTP ou HTTPS) pour voir les paquets apparaître ici.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="bottom-panes">
+    <div class="pane pane-left">
+      <div class="pane-header">
+        <div class="pane-title">Détails du paquet (Contenu intercepté)</div>
+      </div>
+      <div id="detail-summary" class="cred-box">
+        Sélectionnez un paquet ci-dessus pour l'inspecter.
+      </div>
+      <pre id="detail-raw"></pre>
+    </div>
+
+    <div class="pane">
+      <div class="pane-header">
+        <div class="pane-title">Vue Hexadécimale &amp; ASCII (Octets sur le réseau)</div>
+        <span id="hex-note" class="pane-note"></span>
+      </div>
+      <pre id="detail-hex">Aucune donnée sélectionnée.</pre>
+    </div>
+  </section>
+
+  <script>
+    let packets = [];
+    let stats = { http: 0, https: 0 };
+    let selectedId = null;
+    let lastFlashId = null;
+    let currentFilter = "all";
+
+    const listWrap = document.getElementById("packet-list-wrap");
+    const tbody = document.getElementById("packet-tbody");
+    const detailSummary = document.getElementById("detail-summary");
+    const detailRaw = document.getElementById("detail-raw");
+    const detailHex = document.getElementById("detail-hex");
+    const hexNote = document.getElementById("hex-note");
+    const statHttp = document.getElementById("stat-http");
+    const statHttps = document.getElementById("stat-https");
+    const liveStatus = document.getElementById("live-status");
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderDetails(pkt) {
+      if (!pkt) {
+        detailSummary.className = "cred-box";
+        detailSummary.textContent = "Sélectionnez un paquet ci-dessus pour l'inspecter.";
+        detailRaw.textContent = "";
+        detailHex.textContent = "Aucune donnée sélectionnée.";
+        hexNote.textContent = "";
+        return;
+      }
+
+      if (pkt.encrypted) {
+        detailSummary.className = "cred-box cred-safe";
+        detailSummary.innerHTML =
+          "<strong>🔒 Enveloppe scellée (HTTPS / TLS)</strong><br>" +
+          "Identifiant : <span class='cred-val'>" + escapeHtml(pkt.username) + "</span><br>" +
+          "Mot de passe : <span class='cred-val'>" + escapeHtml(pkt.password) + "</span>";
+        hexNote.textContent = pkt.simulated_tls_hex
+          ? "Aperçu pédagogique TLS — voir Wireshark (eth0) pour la capture réelle"
+          : "";
+      } else {
+        detailSummary.className = "cred-box cred-danger";
+        detailSummary.innerHTML =
+          "<strong>⚠️ Carte postale (HTTP en clair — Intercepté !)</strong><br>" +
+          "Identifiant : <span class='cred-val'>" + escapeHtml(pkt.username) + "</span><br>" +
+          "Mot de passe : <span class='cred-val'>" + escapeHtml(pkt.password) + "</span>";
+        hexNote.textContent = "Requête HTTP capturée en clair";
+      }
+
+      detailRaw.textContent = pkt.raw_http || "";
+      detailHex.textContent = pkt.hex_dump || "";
+    }
+
+    function renderTable(shouldScroll) {
+      statHttp.textContent = stats.http || 0;
+      statHttps.textContent = stats.https || 0;
+
+      const filtered = packets.filter((p) => {
+        if (currentFilter === "http") return !p.encrypted;
+        if (currentFilter === "https") return p.encrypted;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML =
+          '<tr><td colspan="7" class="empty-state">Aucun paquet capturé pour ce filtre.</td></tr>';
+        renderDetails(null);
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map((p) => {
+          const isSelected = p.id === selectedId;
+          const isFlash = p.id === lastFlashId;
+          const rowClass =
+            (p.encrypted ? "row-https" : "row-http") +
+            (isSelected ? " selected" : "") +
+            (isFlash ? " row-flash" : "");
+          const tagClass = p.encrypted ? "tag-https" : "tag-http";
+          const status = p.encrypted ? "🔒 Chiffré" : "⚠️ Mot de passe visible";
+          return (
+            '<tr class="' + rowClass + '" data-id="' + p.id + '">' +
+            "<td>" + p.id + "</td>" +
+            "<td>" + escapeHtml(p.time) + "</td>" +
+            "<td>" + escapeHtml(p.src_ip) + "</td>" +
+            "<td>" + p.dst_port + "</td>" +
+            '<td><span class="proto-tag ' + tagClass + '">' + escapeHtml(p.protocol) + "</span></td>" +
+            "<td>" + escapeHtml(p.info) + "</td>" +
+            "<td>" + status + "</td>" +
+            "</tr>"
+          );
+        })
+        .join("");
+
+      const selectedPkt = filtered.find((p) => p.id === selectedId) || filtered[filtered.length - 1];
+      selectedId = selectedPkt.id;
+      renderDetails(selectedPkt);
+
+      if (shouldScroll) {
+        listWrap.scrollTop = listWrap.scrollHeight;
+      }
+    }
+
+    function applyPayload(data) {
+      const nextPackets = Array.isArray(data) ? data : (data.packets || []);
+      if (data && data.stats) {
+        stats = data.stats;
+      }
+      const prevLastId = packets.length ? packets[packets.length - 1].id : null;
+      const nextLastId = nextPackets.length ? nextPackets[nextPackets.length - 1].id : null;
+      const hasNew = nextLastId !== null && nextLastId !== prevLastId;
+
+      packets = nextPackets;
+      if (hasNew) {
+        selectedId = nextLastId;
+        lastFlashId = nextLastId;
+      }
+      renderTable(hasNew);
+      if (hasNew) {
+        setTimeout(() => { lastFlashId = null; }, 950);
+      }
+    }
+
+    tbody.addEventListener("click", (e) => {
+      const tr = e.target.closest("tr[data-id]");
+      if (!tr) return;
+      selectedId = Number(tr.dataset.id);
+      renderTable(false);
+    });
+
+    document.querySelectorAll(".btn[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".btn[data-filter]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderTable(false);
+      });
+    });
+
+    document.getElementById("btn-clear").addEventListener("click", async () => {
+      await fetch("/api/clear", { method: "POST" });
+      packets = [];
+      selectedId = null;
+      lastFlashId = null;
+      renderTable(false);
+    });
+
+    async function loadServerInfo() {
+      try {
+        const res = await fetch("/api/info", { cache: "no-store" });
+        if (!res.ok) return;
+        const info = await res.json();
+        document.getElementById("url-http").textContent = "http://" + info.lan_ip + ":" + info.http_port;
+        document.getElementById("url-https").textContent = info.https_enabled
+          ? "https://" + info.lan_ip + ":" + info.https_port
+          : "HTTPS désactivé (certificat manquant)";
+      } catch (err) {
+        // Ignore transient errors
+      }
+    }
+
+    async function pollPackets() {
+      try {
+        const res = await fetch("/api/packets", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        applyPayload(data);
+      } catch (err) {
+        // Ignore transient errors while server restarts
+      }
+    }
+
+    let fallbackTimer = null;
+    function startRealtime() {
+      if (typeof EventSource === "undefined") {
+        liveStatus.innerHTML = '<span class="dot"></span> Polling (500ms)';
+        fallbackTimer = setInterval(pollPackets, 500);
+        return;
+      }
+
+      const es = new EventSource("/api/events");
+      es.onopen = () => {
+        liveStatus.innerHTML = '<span class="dot"></span> Temps réel (SSE)';
+        if (fallbackTimer) {
+          clearInterval(fallbackTimer);
+          fallbackTimer = null;
+        }
+      };
+      es.onmessage = (event) => {
+        try {
+          applyPayload(JSON.parse(event.data));
+        } catch (err) {
+          // Ignore malformed event
+        }
+      };
+      es.onerror = () => {
+        liveStatus.innerHTML = '<span class="dot"></span> Reconnexion...';
+        if (!fallbackTimer) {
+          fallbackTimer = setInterval(pollPackets, 1000);
+        }
+      };
+    }
+
+    loadServerInfo();
+    pollPackets();
+    startRealtime();
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# VirtualBox VM images (too large for GitHub)
+Fichiers OVA/
+*.ova
+*.vdi
+*.vmdk
+*.vbox
+*.vbox-prev
+
+# Generated TLS certificates and private keys
+cert.pem
+key.pem
+*.pem
+*.key
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Affiche Portes Ouvertes ETML — Cybersécurité (Version Claire A3 Paysage)</title>
+  <style>
+    @page {
+      size: 420mm 297mm;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1920px;
+      height: 1358px;
+      overflow: hidden;
+      background: #F8FAFF;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .poster {
+      position: relative;
+      width: 1920px;
+      height: 1358px;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* ============================================================
+       LEFT MAIN CONTENT AREA — LIGHT THEME (1447 x 1358, A3 Paysage)
+       ============================================================ */
+    .main-area {
+      position: relative;
+      width: 1447px;
+      height: 1358px;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(34, 75, 244, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 24% 64%, rgba(239, 68, 68, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 76% 64%, rgba(22, 163, 74, 0.06) 0%, transparent 40%),
+        linear-gradient(160deg, #FFFFFF 0%, #F6F8FF 58%, #F0F4FF 100%);
+      padding: 76px 72px 66px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .main-area::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(10, 19, 66, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(10, 19, 66, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.2) 60%, rgba(0,0,0,0.5) 100%);
+      pointer-events: none;
+    }
+
+    .hero {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .category-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 24px;
+      border-radius: 999px;
+      background: #E9EFFF;
+      border: 1.5px solid #B9CCFF;
+      color: #1436EB;
+      font-family: "Bahnschrift", "Segoe UI", sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .hero-shield {
+      width: 96px;
+      height: 96px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #1436EB 0%, #0A1342 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 16px 32px rgba(20, 54, 235, 0.24);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-family: "Bahnschrift", "Segoe UI", sans-serif;
+      font-size: 118px;
+      font-weight: 700;
+      line-height: 0.94;
+      letter-spacing: -0.02em;
+      color: #0A1342;
+      text-transform: uppercase;
+    }
+
+    .hero-subtitle {
+      font-family: "Bahnschrift", "Segoe UI", sans-serif;
+      font-size: 38px;
+      font-weight: 500;
+      color: #334155;
+      letter-spacing: 0.005em;
+    }
+
+    .visual-stage {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: stretch;
+    }
+
+    .vs-badge {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: #0A1342;
+      border: 4px solid #224BF4;
+      box-shadow: 0 0 0 10px #F5F7FF, 0 12px 28px rgba(10, 19, 66, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Bahnschrift", sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #FFFFFF;
+      z-index: 6;
+    }
+
+    .browser-card {
+      border-radius: 30px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 660px;
+      background: #FFFFFF;
+      box-shadow: 0 22px 48px rgba(10, 19, 66, 0.1);
+    }
+
+    .card-http {
+      border: 3px solid #EF4444;
+      background: linear-gradient(180deg, #FFF7F7 0%, #FFFFFF 45%);
+    }
+
+    .card-https {
+      border: 3px solid #16A34A;
+      background: linear-gradient(180deg, #F3FDF6 0%, #FFFFFF 45%);
+    }
+
+    .browser-chrome {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 26px;
+      border-bottom: 1.5px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .card-http .browser-chrome { background: #FEF2F2; }
+    .card-https .browser-chrome { background: #ECFDF3; }
+
+    .chrome-dots {
+      display: flex;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .chrome-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+    }
+
+    .address-bar {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      font-family: "Cascadia Mono", "Consolas", monospace;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .card-http .address-bar { border: 1.8px solid #FCA5A5; }
+    .card-https .address-bar { border: 1.8px solid #86EFAC; }
+
+    .addr-scheme { font-weight: 800; }
+    .card-http .addr-scheme { color: #DC2626; }
+    .card-https .addr-scheme { color: #15803D; }
+
+    .addr-domain {
+      color: #1E293B;
+      font-weight: 600;
+    }
+
+    .browser-body {
+      padding: 46px 38px 44px 38px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .proto-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .big-icon-wrap {
+      width: 130px;
+      height: 130px;
+      border-radius: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-http .big-icon-wrap {
+      background: #FEE2E2;
+      border: 2.5px solid #FCA5A5;
+    }
+
+    .card-https .big-icon-wrap {
+      background: #DCFCE7;
+      border: 2.5px solid #86EFAC;
+    }
+
+    .proto-pill {
+      font-family: "Bahnschrift", sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 5px 20px;
+      border-radius: 999px;
+    }
+
+    .card-http .proto-pill {
+      background: #FEE2E2;
+      color: #B91C1C;
+    }
+
+    .card-https .proto-pill {
+      background: #DCFCE7;
+      color: #15803D;
+    }
+
+    .pwd-box {
+      width: 100%;
+      border-radius: 20px;
+      padding: 20px 26px;
+      background: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-http .pwd-box {
+      border: 2px solid #FCA5A5;
+      background: #FFF5F5;
+    }
+
+    .card-https .pwd-box {
+      border: 2px solid #86EFAC;
+      background: #F0FDF4;
+    }
+
+    .pwd-label {
+      font-family: "Bahnschrift", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #64748B;
+    }
+
+    .pwd-value-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pwd-value {
+      font-family: "Cascadia Code", "Consolas", monospace;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .card-http .pwd-value { color: #B91C1C; }
+
+    .card-https .pwd-value {
+      color: #15803D;
+      font-size: 28px;
+      letter-spacing: 0.04em;
+    }
+
+    .pwd-chip {
+      font-family: "Bahnschrift", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 15px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+
+    .chip-red { background: #DC2626; color: #FFFFFF; }
+    .chip-green { background: #16A34A; color: #FFFFFF; }
+
+    .verdict-block { text-align: center; }
+
+    .verdict-main {
+      font-family: "Bahnschrift", sans-serif;
+      font-size: 56px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.04;
+      text-transform: uppercase;
+    }
+
+    .card-http .verdict-main { color: #DC2626; }
+    .card-https .verdict-main { color: #15803D; }
+
+    .verdict-sub {
+      font-size: 24px;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 6px;
+    }
+
+    .footer-line {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 36px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: 1.8px solid #D5E0FF;
+      box-shadow: 0 10px 26px rgba(10, 19, 66, 0.06);
+    }
+
+    .footer-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      font-family: "Bahnschrift", "Segoe UI", sans-serif;
+      font-size: 25px;
+      font-weight: 600;
+      color: #0A1342;
+      letter-spacing: 0.01em;
+    }
+
+    .footer-sep {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #224BF4;
+    }
+
+    /* ============================================================
+       RIGHT SIDEBAR — EXACT ETML MODÈLE N°2 (473 x 1358)
+       ============================================================ */
+    .sidebar {
+      position: relative;
+      width: 473px;
+      height: 1358px;
+      background: #0A1342;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .dot-blue {
+      position: absolute;
+      left: 70px;
+      top: 96px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #1436EB;
+    }
+
+    .dot-white {
+      position: absolute;
+      left: 120px;
+      top: 96px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #FFFFFF;
+    }
+
+    .info-pill {
+      position: absolute;
+      right: 54px;
+      top: 90px;
+      height: 48px;
+      padding: 0 30px;
+      border-radius: 999px;
+      border: 1.8px solid rgba(255, 255, 255, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-family: "Segoe UI", sans-serif;
+      font-size: 22px;
+      font-weight: 400;
+    }
+
+    .blue-bar-top {
+      position: absolute;
+      left: 403px;
+      top: 164px;
+      width: 8px;
+      height: 76px;
+      background: #224BF4;
+    }
+
+    .etml-ring {
+      position: absolute;
+      left: 204px;
+      top: 256px;
+      width: 252px;
+      height: 252px;
+      border-radius: 50%;
+      border: 8px solid #224BF4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .etml-disc {
+      width: 194px;
+      height: 194px;
+      border-radius: 50%;
+      background: #0F2AD8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .blue-bar-bottom {
+      position: absolute;
+      left: 403px;
+      top: 528px;
+      width: 8px;
+      height: 752px;
+      background: #224BF4;
+    }
+
+    .hook-card {
+      position: absolute;
+      left: 50px;
+      top: 790px;
+      width: 300px;
+      height: 356px;
+      border-radius: 58px;
+      background: #DADCE3;
+      padding: 40px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.36);
+    }
+
+    .hook-eyebrow {
+      font-family: "Bahnschrift", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #1A3DF0;
+    }
+
+    .hook-text {
+      font-family: "Bahnschrift", "Segoe UI", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: #0A1342;
+    }
+
+    .hook-text em {
+      font-style: normal;
+      color: #1436EB;
+    }
+
+    .hook-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0A1342;
+      color: #FFFFFF;
+      font-family: "Bahnschrift", "Segoe UI", sans-serif;
+      font-size: 19px;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <main class="main-area">
+      <header class="hero">
+        <div class="category-pill">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1436EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          Portes Ouvertes ETML &nbsp;&bull;&nbsp; Site Web &amp; Sécurité
+        </div>
+
+        <div class="hero-title-row">
+          <div class="hero-shield">
+            <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <h1 class="hero-title">Cybersécurité</h1>
+        </div>
+
+        <p class="hero-subtitle">
+          Comment un site web protège-t-il votre mot de passe ?
+        </p>
+      </header>
+
+      <section class="visual-stage">
+        <div class="vs-badge">VS</div>
+
+        <article class="browser-card card-http">
+          <div class="browser-chrome">
+            <div class="chrome-dots">
+              <span class="chrome-dot" style="background:#EF4444"></span>
+              <span class="chrome-dot" style="background:#F59E0B"></span>
+              <span class="chrome-dot" style="background:#22C55E"></span>
+            </div>
+            <div class="address-bar">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">
+                <rect x="3" y="11" width="18" height="11" rx="2.5"/>
+                <path d="M7 11V7a5 5 0 0 1 9.4-2.3"/>
+              </svg>
+              <span><span class="addr-scheme">http://</span><span class="addr-domain">portail-etml.ch</span></span>
+            </div>
+          </div>
+
+          <div class="browser-body">
+            <div class="proto-header">
+              <div class="big-icon-wrap">
+                <svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="3"/>
+                  <path d="M7 11V7a5 5 0 0 1 9.5-2.2"/>
+                  <circle cx="12" cy="16.5" r="1.6" fill="#DC2626"/>
+                </svg>
+              </div>
+              <span class="proto-pill">HTTP</span>
+            </div>
+
+            <div class="pwd-box">
+              <div class="pwd-label">Mot de passe</div>
+              <div class="pwd-value-row">
+                <span class="pwd-value">Secret2026</span>
+                <span class="pwd-chip chip-red">En clair</span>
+              </div>
+            </div>
+
+            <div class="verdict-block">
+              <div class="verdict-main">Visible</div>
+              <div class="verdict-sub">Tout le monde peut le lire</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="browser-card card-https">
+          <div class="browser-chrome">
+            <div class="chrome-dots">
+              <span class="chrome-dot" style="background:#EF4444"></span>
+              <span class="chrome-dot" style="background:#F59E0B"></span>
+              <span class="chrome-dot" style="background:#22C55E"></span>
+            </div>
+            <div class="address-bar">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">
+                <rect x="3" y="11" width="18" height="11" rx="2.5"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <span><span class="addr-scheme">https://</span><span class="addr-domain">portail-etml.ch</span></span>
+            </div>
+          </div>
+
+          <div class="browser-body">
+            <div class="proto-header">
+              <div class="big-icon-wrap">
+                <svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="3"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  <path d="M9.5 16.5l1.7 1.7 3.5-3.5"/>
+                </svg>
+              </div>
+              <span class="proto-pill">HTTPS</span>
+            </div>
+
+            <div class="pwd-box">
+              <div class="pwd-label">Mot de passe</div>
+              <div class="pwd-value-row">
+                <span class="pwd-value">9f4a#c2E7$8b1x</span>
+                <span class="pwd-chip chip-green">Chiffré</span>
+              </div>
+            </div>
+
+            <div class="verdict-block">
+              <div class="verdict-main">Protégé</div>
+              <div class="verdict-sub">Impossible à lire</div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <footer class="footer-line">
+        <div class="footer-item">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1436EB" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+          Démo en direct
+        </div>
+        <div class="footer-sep"></div>
+        <div class="footer-item">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1436EB" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          Faux site web
+        </div>
+        <div class="footer-sep"></div>
+        <div class="footer-item">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Essai en 3 minutes
+        </div>
+      </footer>
+    </main>
+
+    <aside class="sidebar">
+      <div class="dot-blue"></div>
+      <div class="dot-white"></div>
+
+      <div class="info-pill">Informatique</div>
+
+      <div class="blue-bar-top"></div>
+
+      <div class="etml-ring">
+        <div class="etml-disc">
+          <svg width="162" height="40" viewBox="0 0 198 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ETML">
+            <path d="M40 7 H8 V21 C8 31 15 37 25 37 H40" stroke="#FFFFFF" stroke-width="7.2" stroke-linecap="square" stroke-linejoin="miter"/>
+            <line x1="22" y1="22" x2="36" y2="22" stroke="#FFFFFF" stroke-width="7.2" stroke-linecap="square"/>
+            <path d="M55 15 V7 H91 V15" stroke="#FFFFFF" stroke-width="7.2" stroke-linecap="square" stroke-linejoin="miter"/>
+            <line x1="73" y1="21" x2="73" y2="37" stroke="#FFFFFF" stroke-width="7.2" stroke-linecap="square"/>
+            <path d="M107 37 V7 H125 C135 7 142 14 142 24 V37" stroke="#FFFFFF" stroke-width="7.2" stroke-linecap="square" stroke-linejoin="miter"/>
+            <line x1="124" y1="21" x2="124" y2="37" stroke="#FFFFFF" stroke-width="7.2" stroke-linecap="square"/>
+            <path d="M158 7 V22 C158 31 164 37 174 37 H191" stroke="#FFFFFF" stroke-width="7.2" stroke-linecap="square" stroke-linejoin="miter"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="blue-bar-bottom"></div>
+
+      <div class="hook-card">
+        <div class="hook-eyebrow">Cybersécurité</div>
+        <div class="hook-text">
+          Votre mot de passe<br>est-il vraiment<br><em>en sécurité ?</em>
+        </div>
+        <div class="hook-cta">
+          Testez en direct &rarr;
+        </div>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>
